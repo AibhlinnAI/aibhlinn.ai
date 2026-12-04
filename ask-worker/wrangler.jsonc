@@ -1,0 +1,27 @@
+// The Ask us Worker. See README.md in this folder.
+// No email address appears here: the routed inbox is the ENQUIRY_TO
+// secret, set once with `wrangler secret put ENQUIRY_TO`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aibhlinn-ask",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-15",
+
+  // Served only at ask.aibhlinn.ai. Deploying creates that DNS record and
+  // its certificate. No workers.dev address and no preview addresses.
+  "routes": [{ "pattern": "ask.aibhlinn.ai", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Nothing is logged or kept.
+  "observability": { "enabled": false },
+
+  // Sends through Cloudflare Email Routing to a verified destination.
+  // The sender is restricted to the form's own address.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["ask@aibhlinn.ai"] }],
+
+  // Three sends a minute from one connection, then a short wait.
+  "ratelimits": [
+    { "name": "ASK_LIMIT", "namespace_id": "4821", "simple": { "limit": 3, "period": 60 } }
+  ]
+}
