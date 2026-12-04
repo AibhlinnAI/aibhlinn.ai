@@ -7,7 +7,10 @@
     "dev": "wrangler dev",
     "test": "node --test test/enquiry.test.js",
     "test:local": "node test/local.mjs",
-    "deploy": "wrangler deploy"
+    "login": "wrangler login",
+    "deploy": "wrangler deploy",
+    "set-inbox": "wrangler secret put ENQUIRY_TO",
+    "tail": "wrangler tail"
   },
   "devDependencies": {
     "wrangler": "4.165.0"

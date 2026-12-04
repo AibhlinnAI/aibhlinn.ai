@@ -57,9 +57,11 @@ prints the simulated email.
 
 ```bash
 cd ask-worker
-npx wrangler login
-npx wrangler deploy
-npx wrangler secret put ENQUIRY_TO   # type the verified destination address
+npm install
+npm run login       # sign wrangler in to Cloudflare
+npm run deploy      # creates ask.aibhlinn.ai and its certificate
+npm run set-inbox   # type the verified destination address
+npm run tail        # optional: watch for a send error code while testing
 ```
 
 Deploy the Worker and set the secret before the site change that links to
