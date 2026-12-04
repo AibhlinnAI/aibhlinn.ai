@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Privacy | AibhlínnAI</title>
-<meta name="description" content="What happens when you visit aibhlinn.ai or email AibhlínnAI. Plain pages with no scripts, no cookies and no analytics, and what our host can see.">
+<meta name="description" content="What happens when you visit aibhlinn.ai, use our Ask us form or email AibhlínnAI. Plain pages with no scripts, no cookies and no analytics, and what our host can see.">
 <link rel="canonical" href="https://aibhlinn.ai/privacy.html">
 <meta name="theme-color" content="#050818">
 <meta name="color-scheme" content="light dark">
@@ -67,7 +67,7 @@
       "breadcrumb": {
         "@id": "https://aibhlinn.ai/privacy.html#breadcrumb"
       },
-      "dateModified": "2026-12-03"
+      "dateModified": "2026-12-04"
     },
     {
       "@type": "BreadcrumbList",
@@ -99,7 +99,9 @@
      Cloudflare, Google and Resend wording is taken from there. If the host
      changes, if the aibhlinn.ai DNS record is ever proxied, or if email
      moves off Cloudflare Email Routing, Gmail or the Resend relay, change
-     this page the same day.
+     this page the same day. The same goes for the Ask us form: section 5
+     describes the Worker in the repo's ask-worker folder, which stores
+     nothing and logs nothing. If that ever changes, change section 5.
      The "no-referrer" sentence in section 4 is true only while every page
      carries the referrer meta tag. Section 4 names every outside place
      this site links to: add to it whenever an outside link is added.
@@ -141,7 +143,7 @@
         </ol>
       </nav>
       <h1>Privacy notice for this website</h1>
-      <p class="updated">Last updated: <time datetime="2026-12-03">3 December 2026</time><br>
+      <p class="updated">Last updated: <time datetime="2026-12-04">4 December 2026</time><br>
       See also the <a href="terms.html">website terms</a> and the
       <a href="https://pietimers.aibhlinn.ai/privacy.html">Pie Timers Privacy Policy</a>.</p>
     </div>
@@ -151,10 +153,12 @@
     <h2>The short version</h2>
     <ul>
       <li>This website is plain pages that run no scripts and set no cookies,
-      with no analytics, no ads, no forms and no accounts.</li>
+      with no analytics, no ads and no accounts.</li>
+      <li>One page, <a href="ask.html">Ask us</a>, has a form. The form
+      sends your answers to our mailbox as an email and keeps no copy.</li>
       <li>GitHub hosts the pages. Like any web host, GitHub records your IP
       address and browser in standard web server logs.</li>
-      <li>If you email us, we keep your email so we can reply.</li>
+      <li>If you email us or use our form, we keep your message so we can reply.</li>
       <li>We do not sell personal information, and we do not share personal information
       for marketing.</li>
       <li>Examples of our work can show names from a published program.
@@ -170,8 +174,8 @@
     <h2>2. Who is responsible</h2>
     <p>AibhlínnAI, a sole trader business, ABN&nbsp;70&nbsp;810&nbsp;791&nbsp;817,
     in South Australia, Australia, is responsible for the personal information
-    described here. Contact:
-    <a href="mailto:hello@aibhlinn.ai">hello@aibhlinn.ai</a>.</p>
+    described here. Contact: our
+    <a href="ask.html">Ask us form</a>.</p>
 
     <h2>3. When you visit</h2>
     <p>Every page, image, video and font on this website comes from aibhlinn.ai.
@@ -191,7 +195,20 @@
     policies apply. Our pages ask your browser not to tell the other site
     which page you came from.</p>
 
-    <h2>5. If you email us</h2>
+    <h2 id="form">5. If you use our Ask us form or email us</h2>
+    <p>Our <a href="ask.html">Ask us form</a> collects your name, the email
+    address you give for our reply, the topic you choose and your answers
+    to that topic's questions.</p>
+    <p>When you press send, the form goes to a small program of ours that
+    Cloudflare runs at ask.aibhlinn.ai. The program turns your answers into
+    an email to our mailbox and stores nothing: no copy of your answers is
+    kept by the form, and nothing you type is logged. To slow down junk
+    sent by robots, the program counts sends from each connection for
+    about a minute, using a scrambled code made from your IP address, so
+    the count never holds the IP address. Cloudflare, like any web host, sees
+    your IP address when you send the form.</p>
+    <p>From then on, your message is handled like any email you send us,
+    as set out below.</p>
     <p>If you email us, Cloudflare receives your message and passes your message on
     to our mailbox with Google, which holds your message overseas. Our replies are sent
     through Resend, and pass through their systems overseas.</p>
@@ -218,7 +235,9 @@
       <li>GitHub (GitHub Pages) serves these pages to your device and
       gets your IP address and browser, in standard web server logs.</li>
       <li>Cloudflare receives email sent to an @aibhlinn.ai address and
-      passes the email on to our mailbox.</li>
+      passes the email on to our mailbox. Cloudflare also runs our Ask us
+      form, so Cloudflare receives your answers and your IP address when
+      you send the form, and passes your answers on to our mailbox.</li>
       <li>Google holds our mailbox, so holds any email you send us and
       any email we send you.</li>
       <li>Google Cloud runs The Big Dipper, our back-office app, in Sydney,
@@ -233,15 +252,15 @@
 
     <h2 id="your-choices">7. Your choices</h2>
     <p>You can ask what we hold about you, and ask us to correct or
-    delete your personal information. Email
-    <a href="mailto:hello@aibhlinn.ai">hello@aibhlinn.ai</a>
-    and we will respond within 30 days.</p>
+    delete your personal information. Ask us through our
+    <a href="ask.html#hello">Ask us form</a>, choosing Just hello, and
+    we will respond within 30 days.</p>
     <p>The examples of our work on the
     <a href="services.html">services page</a> show a published event
     program, with the names of the people taking part and short
     descriptions of their sessions. If you are named or identified in an
     example of our work and would like your name or details removed,
-    write to the same address. Section 6 of the
+    use the same form. Section 6 of the
     <a href="terms.html#work">website terms</a> says what we will do.</p>
     <p>In Australia you may complain to the
     <a href="https://www.oaic.gov.au/" rel="noopener">Office of the Australian Information Commissioner</a>.</p>

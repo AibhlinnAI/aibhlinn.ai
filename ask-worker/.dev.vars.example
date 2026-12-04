@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev`. Local runs only simulate sending,
+# so a placeholder address is fine here. Never commit a real address.
+ENQUIRY_TO=inbox@example.com

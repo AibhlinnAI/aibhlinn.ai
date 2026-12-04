@@ -16,7 +16,10 @@
 #
 # There is no build step. The files the browser runs are the files in
 # the repo. The deploy uploads the repo root minus the repo's own
-# plumbing (.git, .github, README.md).
+# plumbing (.git, .github, README.md) and the ask-worker folder, which is
+# the Ask us form's Cloudflare Worker and is deployed to Cloudflare
+# separately, by hand. The JavaScript in ask-worker runs on Cloudflare,
+# never in a visitor's browser, so the no-JavaScript check skips it.
 # ============================================================
 name: Deploy to GitHub Pages
 
@@ -89,7 +92,7 @@ jobs:
             echo "::error::An event handler attribute or a javascript: address was found."
             fail=1
           fi
-          if find . -path ./.git -prune -o -path ./.github -prune -o \( -name '*.js' -o -name '*.mjs' \) -print | grep .; then
+          if find . -path ./.git -prune -o -path ./.github -prune -o -path ./ask-worker -prune -o \( -name '*.js' -o -name '*.mjs' \) -print | grep .; then
             echo "::error::A JavaScript file was found. This site ships none."
             fail=1
           fi
@@ -100,8 +103,12 @@ jobs:
       # <a href> links, the canonical link and the og: tags may point
       # elsewhere, because none of them loads anything. Keep every <link>
       # tag on one line, or the second check cannot read it. Forms and
-      # media players are refused too: contact is by email, and nothing on
-      # this site moves or plays by itself. The one exception is the
+      # media players are refused too, with two exceptions. ask.html has
+      # the Ask us form: each <form> tag there must be written exactly as
+      # <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+      # so the answers go only to our own Worker, and its inputs may be
+      # hidden, text, email, radio or checkbox. No other page may have a
+      # form control. Nothing on this site moves or plays by itself. The one exception is the
       # work-sample video on services.html. Its tag must sit on one line
       # and start exactly <video controls preload="none" poster="work/...">,
       # so it shows its own controls, fetches nothing until someone presses
@@ -122,9 +129,28 @@ jobs:
             echo "::error::A link tag other than the canonical one points at another host."
             fail=1
           fi
-          if grep -rniE $X --include='*.html' '<(iframe|embed|object|form|input|button|textarea|select|audio|base)([[:space:]>]|$)' .; then
-            echo "::error::An embed, form control, media player or base tag was found."
+          if grep -rniE $X --include='*.html' '<(iframe|embed|object|select|audio|base)([[:space:]>]|$)' .; then
+            echo "::error::An embed, select box, media player or base tag was found."
             fail=1
+          fi
+          if grep -rniE $X --include='*.html' '<(form|input|button|textarea)([[:space:]>]|$)' . | grep -vE '^\./ask\.html:'; then
+            echo "::error::A form control was found outside ask.html."
+            fail=1
+          fi
+          form_tag='<form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">'
+          if [ -f ask.html ]; then
+            if grep -niE '<form([[:space:]>]|$)' ask.html | grep -vF -- "$form_tag"; then
+              echo "::error file=ask.html::A form on ask.html is not written exactly as $form_tag"
+              fail=1
+            fi
+            if grep -noiE '<input[^>]*>' ask.html | grep -viE 'type="(hidden|text|email|radio|checkbox)"'; then
+              echo "::error file=ask.html::An input on ask.html is not hidden, text, email, radio or checkbox."
+              fail=1
+            fi
+            if grep -niE 'formaction|formmethod|enctype' ask.html; then
+              echo "::error file=ask.html::A form on ask.html changes where or how it posts."
+              fail=1
+            fi
           fi
           if grep -rniE $X --include='*.html' '<video([[:space:]>]|$)' . | grep -vE '^\./services\.html:[0-9]+:[[:space:]]*<video controls preload="none" poster="work/[a-z0-9-]+\.png" '; then
             echo "::error::A video tag was found outside services.html, or it does not start <video controls preload=\"none\" poster=\"work/...png\">."
@@ -143,7 +169,7 @@ jobs:
             fail=1
           fi
           if [ "$fail" -ne 0 ]; then exit 1; fi
-          echo "Nothing is loaded from another host, and there are no embeds, forms or inline styles. The only media player is the one video on services.html."
+          echo "Nothing is loaded from another host, and there are no embeds or inline styles. The only forms are on ask.html and post to ask.aibhlinn.ai. The only media player is the one video on services.html."
 
       - name: Check every page is complete
         run: |
@@ -153,6 +179,10 @@ jobs:
           # load from this site, and from nowhere else. No other page may
           # carry that extra permission.
           csp_video="<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'\">"
+          # ask.html has the Ask us form, so its policy lets forms post to
+          # our Worker and follow the Worker's redirect back to this site.
+          # No other page may carry that permission.
+          csp_form="<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action https://ask.aibhlinn.ai https://aibhlinn.ai\">"
           fail=0
           need() {
             # need FILE TEXT WHAT
@@ -166,6 +196,8 @@ jobs:
           for f in $pages; do
             if [ "$f" = "services.html" ]; then
               need "$f" "$csp_video" "the Content-Security-Policy meta tag, written as on the other pages plus media-src 'self'"
+            elif [ "$f" = "ask.html" ]; then
+              need "$f" "$csp_form" "the Content-Security-Policy meta tag, written as on the other pages but with form-action https://ask.aibhlinn.ai https://aibhlinn.ai"
             else
               need "$f" "$csp" "the Content-Security-Policy meta tag, written exactly as on the other pages"
             fi
@@ -448,7 +480,7 @@ jobs:
       - name: Assemble the published site
         run: |
           mkdir -p site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' ./ site/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' --exclude='/ask-worker' ./ site/
 
       - name: Check robots.txt, the sitemap and llms.txt are in the published site
         run: |

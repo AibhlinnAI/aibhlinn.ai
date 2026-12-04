@@ -12,10 +12,10 @@ Tagline: Aim for the gap. Simple tools to support busy minds.
 - ABN: 70 810 791 817
 - Based in: South Australia, Australia
 - Where we work: We work remotely as standard. If you would prefer us there in person, we can travel. Travel costs are invoiced. Accommodation costs are invoiced too, unless you are able to provide agreeable accommodation.
-- Pricing for services: contact for pricing, hello@aibhlinn.ai
+- Pricing for services: contact for pricing through our [Ask us form](https://aibhlinn.ai/ask.html)
 - AibhlínnAI Premium is a paid subscription. AibhlínnAI Premium pricing is linked below.
-- Enquiries: hello@aibhlinn.ai
-- App support: support@aibhlinn.ai
+- Enquiries: [Ask us form](https://aibhlinn.ai/ask.html)
+- App support: [Help with an app, on the Ask us form](https://aibhlinn.ai/ask.html#app)
 - This website runs no scripts, sets no cookies, has no analytics and loads nothing from anyone else.
 
 **Pie Timers**
@@ -63,9 +63,10 @@ We will tell you when automation is the wrong tool.
 - [AI and automation](https://aibhlinn.ai/ai-automation.html): the four steps, what suits automation and what does not, privacy guardrails and risk mitigation in a project, what you get, and how we use AI agents in our own business
 - [Services](https://aibhlinn.ai/services.html): services and examples of our work
 - [Brand kit](https://aibhlinn.ai/brand.html): logo files, colours, how to say and write the name
-- [Privacy notice](https://aibhlinn.ai/privacy.html): what happens when you visit this website or email us
+- [Privacy notice](https://aibhlinn.ai/privacy.html): what happens when you visit this website, use our Ask us form or email us
 - [Website terms](https://aibhlinn.ai/terms.html): terms for this website
 - [Accessibility](https://aibhlinn.ai/accessibility.html): what has been done and what is not perfect
+- [Ask us](https://aibhlinn.ai/ask.html): our enquiry form, with a few questions for each topic
 
 ## Pie Timers links
 
