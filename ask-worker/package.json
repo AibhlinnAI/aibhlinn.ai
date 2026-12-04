@@ -1,0 +1,15 @@
+{
+  "name": "aibhlinn-ask",
+  "private": true,
+  "type": "module",
+  "description": "The Ask us form's Worker for aibhlinn.ai",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/enquiry.test.js",
+    "test:local": "node test/local.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.165.0"
+  }
+}

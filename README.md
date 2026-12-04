@@ -225,8 +225,11 @@ the page ground and the card ground, so its pairs are measured too.
 | `privacy.html` | Privacy notice for this website. A draft no lawyer has read (see Legal pages) |
 | `terms.html` | Terms for this website, with how we may show work we make for a client (`#work`), how to complain (`#problems`) and how to report a security problem (`#security`). A draft no lawyer has read |
 | `accessibility.html` | What has been done, what is not perfect, and how to tell us |
+| `ask.html` | The Ask us form: one form per topic, each an anchor (`#events`, `#ai`, `#advocacy`, `#hello`, `#app`), so every "Ask us about..." link opens the right one with no script. Posts to the Ask us Worker. The only page with a form (see The Ask us form) |
+| `thanks.html`, `ask-again.html` | Where the Ask us Worker sends people after a send, or when a send needs another try |
+| `ask-worker/` | The Ask us form's Cloudflare Worker, served at `ask.aibhlinn.ai`. Not part of the published site: the deploy leaves it out, and it is deployed to Cloudflare by hand. Its own `README.md` says how |
 | `404.html` | Served by GitHub Pages for any missing path. Root-absolute links, because it can be served at any depth. Its picture is `apple-touch-icon.png`, 25 KB, not the 191 KB mark |
-| `robots.txt`, `sitemap.xml` | `robots.txt` allows everything and names the main search and AI crawlers, so the welcome is plain. `sitemap.xml` lists the seven real pages, each with a `lastmod` date: change a page's date when its words change. Never list `404.html` |
+| `robots.txt`, `sitemap.xml` | `robots.txt` allows everything and names the main search and AI crawlers, so the welcome is plain. `sitemap.xml` lists the ten real pages, each with a `lastmod` date: change a page's date when its words change. Never list `404.html` |
 | `llms.txt` | A plain Markdown summary for AI assistants: who we are, key facts, Pie Timers, the services, how a project runs, how we use AI agents, and links. Every line repeats something a page says: change them together. It follows the llms.txt layout: all the facts sit above the first `## ` heading, under bold labels, and each `## ` section (Pages, Pie Timers links, Elsewhere) is a list of links only. `robots.txt` points to it. No page links to it |
 | `site.css` | All styles for every page. New rules go at the end |
 | `aibhlinn-logo.png`, `aibhlinn-mark-512.png`, `aibhlinn-mark-80.png` | Copies of the files in `pie-timers-app/app/`. The two large ones are the brand-kit downloads on `brand.html`, which states their sizes (361 KB and 191 KB). Change the text if the files change |
@@ -278,6 +281,7 @@ convert aibhlinn-mark-512.png -strip \( -clone 0 -resize 16x16 \) \
 5. No style attributes, no `<style>` block, no script, no form, no media
    player, nothing loaded from another host. The guard refuses all of them.
    The one video is on `services.html`, and the guard allows it only there.
+   The forms are on `ask.html`, and the guard allows them only there.
 
 ## Legal pages
 
@@ -389,15 +393,21 @@ failure stops the deploy:
   file. Use `&nbsp;`, or put the letters and the number in separate elements
 - no JavaScript: no script tag other than the JSON-LD data block, no event
   handler attributes, no script files
-- nothing loaded from another host, no embeds or forms, no style attributes
-  and no `<style>` blocks
+- nothing loaded from another host, no embeds, no select boxes, no style
+  attributes and no `<style>` blocks
+- no form controls except on `ask.html`, where every `<form>` tag is
+  written exactly
+  `<form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">`,
+  every input is hidden, text, email, radio or checkbox, and nothing
+  changes where or how a form posts
 - no media player, except one video tag on `services.html`. That tag must
   sit on one line and start exactly
   `<video controls preload="none" poster="work/...png" `, with no `autoplay`
   and no `loop`
 - every page has the policy tags and a title. `services.html` must have the
-  policy with `media-src 'self'` added, and every other page must have it
-  without. Every page but `404.html` has a
+  policy with `media-src 'self'` added, `ask.html` must have it with
+  `form-action https://ask.aibhlinn.ai https://aibhlinn.ai` in place of
+  `form-action 'none'`, and every other page must have it as written. Every page but `404.html` has a
   description, a canonical address and the footer promise. `404.html` has
   `noindex`. The two legal pages have their "not reviewed" comment
 - the JSON-LD parses, every local link, image and video poster points at
@@ -420,6 +430,34 @@ failure stops the deploy:
 
 The deploy job also checks that `robots.txt`, `sitemap.xml` and `llms.txt`
 are in the published site.
+
+## The Ask us form
+
+Enquiries come through `ask.html`, not a published email address, so the
+site shows no address to copy and none sits in the page source. The form
+is plain HTML: no script, no cookie, nothing loaded from anyone else.
+
+- Each topic is its own `<form>` with a hidden `topic` field. `site.css`
+  shows only the topic named in the address (`ask.html#ai`) with
+  `:target`, and the topic list when no topic is named. A browser without
+  `:has()` shows every form, which still works.
+- Every form posts to `https://ask.aibhlinn.ai/send`, a Cloudflare Worker
+  in `ask-worker/`. The Worker checks the answers, emails them to our
+  routed inbox through Cloudflare Email Routing (topic in the subject,
+  Reply-To set to the person who asked), and redirects to `thanks.html`.
+  The Worker stores nothing and logs nothing. The inbox address is a
+  Worker secret, never in this repository.
+- Junk is slowed with no outside service: a hidden honeypot box named
+  `website` (a filled box is thanked and dropped) and Cloudflare's rate
+  limiting binding, three sends a minute per connection, keyed on a hash
+  of the IP address. A held, incomplete or failed send goes to
+  `ask-again.html`.
+- `aibhlinn.ai` stays DNS only (grey cloud) and served by GitHub Pages.
+  The Worker has its own subdomain, so nothing about a page visit changes.
+- The field names in `ask.html` must match `TOPICS` in
+  `ask-worker/src/enquiry.js`. Change the two together, then run the
+  Worker's tests (`ask-worker/README.md`).
+- `privacy.html` section 5 describes the form. Keep that true.
 
 ## What the host decides
 

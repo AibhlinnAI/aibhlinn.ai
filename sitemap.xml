@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aibhlinn.ai/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://aibhlinn.ai/services.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aibhlinn.ai/services.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://aibhlinn.ai/ai-automation.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://aibhlinn.ai/brand.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://aibhlinn.ai/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://aibhlinn.ai/terms.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://aibhlinn.ai/accessibility.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://aibhlinn.ai/brand.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/terms.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/accessibility.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/ask.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/thanks.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://aibhlinn.ai/ask-again.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

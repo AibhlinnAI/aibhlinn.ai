@@ -900,3 +900,52 @@ h3.faq-group:target{ text-decoration:underline; text-decoration-thickness:3px; t
 @media (min-width:700px){ .premium-ad{ grid-template-columns:1fr auto; } }
 .premium-ad h3{ margin:0 0 .2em; }
 .premium-ad p{ margin:0; }
+
+/* ───────────────────────── Ask us form (ask.html) ───────────────────────── */
+
+/* No script picks the topic. Each topic is an anchor: ask.html#events
+   shows only the events form. With no topic chosen, or after "Choose a
+   different topic", only the list of topics shows. Any other anchor (the
+   skip link) shows every form, so nothing is ever out of reach. A browser
+   without :has() ignores this whole rule and shows every form. */
+.ask:has(.ask-topic:target) .ask-topic:not(:target),
+.ask:has(#topics:target) .ask-topic,
+:root:not(:has(:target)) .ask-topic{ display:none; }
+
+.topic-list{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+@media (min-width:640px){ .topic-list{ grid-template-columns:repeat(2, 1fr); } }
+.doc .topic-list li + li{ margin-top:0; }
+.topic-list a{
+  display:flex; align-items:center; min-height:56px; padding:12px 18px;
+  background:var(--surface); border:1.5px solid var(--muted); border-radius:var(--radius-sm);
+  font-weight:600; text-decoration:none;
+}
+.topic-list a:hover{ border-color:var(--heading); text-decoration:underline; }
+
+.ask-topic{ scroll-margin-top:16px; }
+.ask-form{ display:grid; gap:18px; max-width:40rem; margin-top:20px; }
+.field label, .choices legend{ display:block; font-weight:600; color:var(--heading); margin-bottom:6px; }
+.optional{ font-weight:400; color:var(--muted); }
+.ask-form input[type="text"], .ask-form input[type="email"], .ask-form textarea{
+  display:block; width:100%; box-sizing:border-box; min-height:48px; padding:10px 14px;
+  font:inherit; color:var(--ink); background:var(--surface);
+  border:1.5px solid var(--muted); border-radius:var(--radius-sm);
+}
+.ask-form textarea{ min-height:8rem; resize:vertical; }
+.choices{ border:0; margin:0; padding:0; }
+.choices legend{ padding:0; }
+.choice{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.choice input{ width:22px; height:22px; margin:0; flex:none; accent-color:var(--heading); }
+.choice label{ font-weight:400; }
+.ask-note{ margin:0; padding:12px 16px; border-left:4px solid var(--heading); background:var(--surface); }
+.ask-send{ margin:4px 0 0; }
+.ask-back a{ display:inline-flex; align-items:center; min-height:44px; }
+
+/* The honeypot: a box for robots, kept off screen and out of the tab
+   order and the accessibility tree. People never see the box. */
+.hp{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+@media (forced-colors: active){
+  .ask-form input[type="text"], .ask-form input[type="email"], .ask-form textarea, .topic-list a{ border-color:CanvasText; }
+}
+@media print{ .ask-topics, .ask-form, .ask-back{ display:none; } }

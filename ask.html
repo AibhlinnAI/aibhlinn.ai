@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action https://ask.aibhlinn.ai https://aibhlinn.ai">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Ask us | AibhlínnAI</title>
+<meta name="description" content="Ask AibhlínnAI about neuro-affirming event support, AI and automation, neurodivergence advocacy or help with an app, or just say hello. A plain form with no scripts and no cookies.">
+<link rel="canonical" href="https://aibhlinn.ai/ask.html">
+<meta name="theme-color" content="#050818">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="80x80" href="aibhlinn-mark-80.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+
+<!-- Link previews (WhatsApp, LinkedIn, Discord, Teams). The image and the
+     URL must be absolute, so these assume the site is live at aibhlinn.ai. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AibhlínnAI">
+<meta property="og:title" content="Ask us | AibhlínnAI">
+<meta property="og:description" content="Ask AibhlínnAI about neuro-affirming event support, AI and automation, neurodivergence advocacy or help with an app, or just say hello. A plain form with no scripts and no cookies.">
+<meta property="og:url" content="https://aibhlinn.ai/ask.html">
+<meta property="og:image" content="https://aibhlinn.ai/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The AibhlínnAI logo: a silver Aí monogram above the name, on deep navy.">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The AibhlínnAI logo: a silver Aí monogram above the name, on deep navy.">
+
+<!-- Data for search engines, not a script: nothing here runs. Every
+     value repeats words that are visible on this page. No offers,
+     price or rating fields, on purpose. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aibhlinn.ai/#organisation",
+      "name": "AibhlínnAI",
+      "url": "https://aibhlinn.ai/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aibhlinn.ai/#website",
+      "url": "https://aibhlinn.ai/",
+      "name": "AibhlínnAI"
+    },
+    {
+      "@type": [
+        "WebPage",
+        "ContactPage"
+      ],
+      "@id": "https://aibhlinn.ai/ask.html#webpage",
+      "url": "https://aibhlinn.ai/ask.html",
+      "name": "Ask us | AibhlínnAI",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://aibhlinn.ai/#website"
+      },
+      "about": {
+        "@id": "https://aibhlinn.ai/#organisation"
+      },
+      "breadcrumb": {
+        "@id": "https://aibhlinn.ai/ask.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aibhlinn.ai/ask.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aibhlinn.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ask us",
+          "item": "https://aibhlinn.ai/ask.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<!-- The one page with a form. The form posts to the Ask us Worker at
+     ask.aibhlinn.ai (the ask-worker folder), which emails the answers to
+     our inbox and keeps nothing. No script: each topic is an anchor, and
+     site.css shows the chosen one with :target. Field names must match
+     TOPICS in ask-worker/src/enquiry.js. The hidden "website" box is a
+     honeypot for robots. The deploy guard allows form controls on this
+     page only, and only a form that posts to ask.aibhlinn.ai. -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero hero--page">
+  <nav class="bar wrap" aria-label="Main">
+    <a class="brand" href="./" aria-label="AibhlínnAI home"><img src="aibhlinn-mark-80.png" width="40" height="40" alt=""><span class="brand-name">AibhlínnAI</span></a>
+    <ul class="nav-links">
+      <li><a href="./#what-we-do">What we do</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="ai-automation.html">AI and automation</a></li>
+      <li><a href="./#pie-timers">Pie Timers</a></li>
+      <li><a href="./#promise">Promise</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="doc doc--headed ask">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./">Home</a></li>
+          <li aria-current="page">Ask us</li>
+        </ol>
+      </nav>
+      <h1>Ask us</h1>
+      <p class="intro">Choose a topic, then answer a few questions. Your answers help us reply with what you need.</p>
+    </div>
+  </div>
+  <div class="wrap">
+
+    <nav class="ask-topics" id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Choose a topic</h2>
+      <ul class="topic-list">
+        <li><a href="#events">Neuro-affirming event support</a></li>
+        <li><a href="#ai">AI and automation</a></li>
+        <li><a href="#advocacy">Neurodivergence advocacy</a></li>
+        <li><a href="#hello">Just hello</a></li>
+        <li><a href="#app">Help with an app</a></li>
+      </ul>
+    </nav>
+
+    <section class="ask-topic" id="events" aria-labelledby="events-title">
+      <h2 id="events-title">Neuro-affirming event support</h2>
+      <p>Your context is important. Please tell us about your event.</p>
+      <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+        <input type="hidden" name="topic" value="events">
+        <div class="field">
+          <label for="events-name">Your name</label>
+          <input id="events-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="events-email">Your email address, for our reply</label>
+          <input id="events-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="events-organisation">Organisation <span class="optional">(optional)</span></label>
+          <input id="events-organisation" name="organisation" type="text" maxlength="300" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="events-event">Event name and dates</label>
+          <input id="events-event" name="event" type="text" maxlength="300" required>
+        </div>
+        <div class="field">
+          <label for="events-people">Roughly how many people are coming</label>
+          <input id="events-people" name="people" type="text" maxlength="100" required>
+        </div>
+        <fieldset class="choices">
+          <legend>What would you like help with? <span class="optional">(optional)</span></legend>
+          <div class="choice">
+            <input id="events-help-1" name="help" type="checkbox" value="Program online on the big screens and on phones">
+            <label for="events-help-1">Program online on the big screens and on phones</label>
+          </div>
+          <div class="choice">
+            <input id="events-help-2" name="help" type="checkbox" value="Planned breaks">
+            <label for="events-help-2">Planned breaks</label>
+          </div>
+          <div class="choice">
+            <input id="events-help-3" name="help" type="checkbox" value="Quiet space times">
+            <label for="events-help-3">Quiet space times</label>
+          </div>
+          <div class="choice">
+            <input id="events-help-4" name="help" type="checkbox" value="A plain language program">
+            <label for="events-help-4">A plain language program</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="events-more">Anything else we should know <span class="optional">(optional)</span></label>
+          <textarea id="events-more" name="more" rows="5" maxlength="4000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="events-website">Leave this box empty</label>
+          <input id="events-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="ask-send"><button class="btn btn-primary" type="submit">Send about my event</button></p>
+      </form>
+      <p class="ask-back"><a href="#topics">Choose a different topic</a></p>
+    </section>
+
+    <section class="ask-topic" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI and automation</h2>
+      <p>Your context is important. Please tell us about the work you have in mind.</p>
+      <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+        <input type="hidden" name="topic" value="ai">
+        <div class="field">
+          <label for="ai-name">Your name</label>
+          <input id="ai-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="ai-email">Your email address, for our reply</label>
+          <input id="ai-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="ai-organisation">Organisation <span class="optional">(optional)</span></label>
+          <input id="ai-organisation" name="organisation" type="text" maxlength="300" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="ai-tasks">Any tasks you have in mind</label>
+          <textarea id="ai-tasks" name="tasks" rows="5" maxlength="4000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="ai-often">How often these tasks are done <span class="optional">(optional)</span></label>
+          <input id="ai-often" name="often" type="text" maxlength="300">
+        </div>
+        <div class="field">
+          <label for="ai-roles">The roles in your organisation that do these tasks now <span class="optional">(optional)</span></label>
+          <input id="ai-roles" name="roles" type="text" maxlength="300">
+        </div>
+        <div class="field">
+          <label for="ai-tools">The tools that are currently used <span class="optional">(optional)</span></label>
+          <input id="ai-tools" name="tools" type="text" maxlength="300">
+        </div>
+        <p class="ask-note" id="ai-sensitive-note">If personal or sensitive information is involved, please describe this information in general terms. Please do not send us real records until we have an agreement in place to receive sensitive records and we have requested them from you.</p>
+        <fieldset class="choices">
+          <legend>Do any of these tasks involve personal or sensitive information?</legend>
+          <div class="choice">
+            <input id="ai-sensitive-1" name="sensitive" type="radio" value="Yes" required>
+            <label for="ai-sensitive-1">Yes</label>
+          </div>
+          <div class="choice">
+            <input id="ai-sensitive-2" name="sensitive" type="radio" value="No">
+            <label for="ai-sensitive-2">No</label>
+          </div>
+          <div class="choice">
+            <input id="ai-sensitive-3" name="sensitive" type="radio" value="Not sure">
+            <label for="ai-sensitive-3">Not sure</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="ai-more">Anything else we should know <span class="optional">(optional)</span></label>
+          <textarea id="ai-more" name="more" rows="5" maxlength="4000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="ai-website">Leave this box empty</label>
+          <input id="ai-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="ask-send"><button class="btn btn-primary" type="submit">Send about AI and automation</button></p>
+      </form>
+      <p class="ask-back"><a href="#topics">Choose a different topic</a></p>
+    </section>
+
+    <section class="ask-topic" id="advocacy" aria-labelledby="advocacy-title">
+      <h2 id="advocacy-title">Neurodivergence advocacy</h2>
+      <p>Tell us what you have in mind, and who you would like to reach.</p>
+      <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+        <input type="hidden" name="topic" value="advocacy">
+        <div class="field">
+          <label for="advocacy-name">Your name</label>
+          <input id="advocacy-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="advocacy-email">Your email address, for our reply</label>
+          <input id="advocacy-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="advocacy-organisation">Organisation <span class="optional">(optional)</span></label>
+          <input id="advocacy-organisation" name="organisation" type="text" maxlength="300" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="advocacy-message">What would you like to talk about?</label>
+          <textarea id="advocacy-message" name="message" rows="5" maxlength="4000" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="advocacy-website">Leave this box empty</label>
+          <input id="advocacy-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="ask-send"><button class="btn btn-primary" type="submit">Send about advocacy</button></p>
+      </form>
+      <p class="ask-back"><a href="#topics">Choose a different topic</a></p>
+    </section>
+
+    <section class="ask-topic" id="hello" aria-labelledby="hello-title">
+      <h2 id="hello-title">Just hello</h2>
+      <p>A question, an idea, or just hello: we read everything.</p>
+      <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+        <input type="hidden" name="topic" value="hello">
+        <div class="field">
+          <label for="hello-name">Your name</label>
+          <input id="hello-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="hello-email">Your email address, for our reply</label>
+          <input id="hello-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="hello-message">Your message</label>
+          <textarea id="hello-message" name="message" rows="5" maxlength="4000" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="hello-website">Leave this box empty</label>
+          <input id="hello-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="ask-send"><button class="btn btn-primary" type="submit">Send my message</button></p>
+      </form>
+      <p class="ask-back"><a href="#topics">Choose a different topic</a></p>
+    </section>
+
+    <section class="ask-topic" id="app" aria-labelledby="app-title">
+      <h2 id="app-title">Help with an app</h2>
+      <p>Our app is Pie Timers. Please leave out passwords, sign-in codes and card details: we never need them.</p>
+      <form class="ask-form" method="post" action="https://ask.aibhlinn.ai/send" accept-charset="utf-8">
+        <input type="hidden" name="topic" value="app">
+        <div class="field">
+          <label for="app-name">Your name</label>
+          <input id="app-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="app-email">Your email address, for our reply</label>
+          <input id="app-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        </div>
+        <fieldset class="choices">
+          <legend>Where do you use Pie Timers? <span class="optional">(optional)</span></legend>
+          <div class="choice">
+            <input id="app-device-1" name="device" type="radio" value="Android app from Google Play">
+            <label for="app-device-1">Android app from Google Play</label>
+          </div>
+          <div class="choice">
+            <input id="app-device-2" name="device" type="radio" value="In a web browser">
+            <label for="app-device-2">In a web browser</label>
+          </div>
+          <div class="choice">
+            <input id="app-device-3" name="device" type="radio" value="Both">
+            <label for="app-device-3">Both</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="app-message">What happened, and what would put things right?</label>
+          <textarea id="app-message" name="message" rows="5" maxlength="4000" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="app-website">Leave this box empty</label>
+          <input id="app-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="ask-send"><button class="btn btn-primary" type="submit">Send for help</button></p>
+      </form>
+      <p class="ask-back"><a href="#topics">Choose a different topic</a></p>
+    </section>
+
+    <h2 id="what-happens">What happens to your answers</h2>
+    <p>When you press send, your answers go by email to our mailbox, and
+    we reply by email. The form keeps no copy. Our
+    <a href="privacy.html">privacy notice</a> says who handles your
+    message on the way.</p>
+    <p>This page runs no scripts, sets no cookies and loads nothing from
+    anyone else. The form works with a keyboard alone, and every box has a
+    written label.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="promise">No ads. No tracking. No selling your data. Ever.</p>
+    <p>This site sets no cookies and has no analytics.</p>
+    <div class="foot-groups">
+      <nav aria-labelledby="foot-site">
+        <h2 class="foot-label" id="foot-site">This website</h2>
+        <ul class="foot-list">
+          <li><a href="services.html">Services</a></li>
+          <li><a href="ai-automation.html">AI and automation</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Website terms</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="brand.html">Brand kit</a></li>
+          <li><a href="./#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-pt">
+        <h2 class="foot-label" id="foot-pt">Pie Timers</h2>
+        <ul class="foot-list">
+          <li><a href="https://pietimers.aibhlinn.ai/">Open Pie Timers</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=ai.aibhlinn.pietimers">Pie Timers on Google Play</a></li>
+          <li><a href="https://premium.aibhlinn.ai/">AibhlínnAI Premium pricing</a></li>
+          <li><a href="https://pietimers.aibhlinn.ai/privacy.html">Pie Timers Privacy Policy</a></li>
+          <li><a href="https://pietimers.aibhlinn.ai/terms.html">Pie Timers Terms of Service</a></li>
+          <li><a href="https://pietimers.aibhlinn.ai/terms.html#refunds">AibhlínnAI Premium Refund Policy</a></li>
+          <li><a href="https://pietimers.aibhlinn.ai/privacy.html#delete">Delete your Pie Timers account</a></li>
+        </ul>
+      </nav>
+      <!-- Plain links only. An embedded feed or share button would load the
+           platform's tracking code onto this page and break the promise
+           above. rel="me" says these accounts belong to this site. -->
+      <nav aria-labelledby="foot-else">
+        <h2 class="foot-label" id="foot-else">Elsewhere</h2>
+        <ul class="foot-list">
+          <li><a href="https://www.linkedin.com/company/aibhlinnai/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/aibhlinnai/" rel="me noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61594621506691" rel="me noopener">Facebook</a></li>
+          <li><a href="https://discord.gg/QBrc9UkZpZ" rel="me noopener">Discord</a></li>
+          <li><a href="https://github.com/AibhlinnAI" rel="me noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© AibhlínnAI · ABN&nbsp;70&nbsp;810&nbsp;791&nbsp;817 · South Australia</p>
+  </div>
+</footer>
+</body>
+</html>
