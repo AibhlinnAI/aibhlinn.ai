@@ -806,6 +806,14 @@ h4{ color:var(--heading); font-size:1.1rem; font-weight:620; letter-spacing:-.01
 .section > .wrap > h3.faq-group ~ h3.faq-group{ margin-top:2.2em; }
 .faq-group + .faq{ margin-top:14px; }
 h3.faq-group:target{ text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.2em; }
+/* Scannable answers: the short answer first, in bold, then one fact
+   per bullet. Readers who only want the gist stop after the bold line. */
+.faq-item .faq-lead{ font-weight:600; }
+.faq-points{ margin:.45em 0 .2em; padding-left:1.2em; }
+.faq-points li{ text-wrap:wrap; }
+.faq-points li + li{ margin-top:.3em; }
+.faq-points + p{ margin-top:.5em; }
+.faq-item p + .faq-points{ margin-top:.35em; }
 
 /* ───────── Business details ───────── */
 .facts{ padding:22px 24px; gap:10px 24px; border-radius:var(--radius); align-items:baseline; }
@@ -949,3 +957,14 @@ h3.faq-group:target{ text-decoration:underline; text-decoration-thickness:3px; t
   .ask-form input[type="text"], .ask-form input[type="email"], .ask-form textarea, .topic-list a{ border-color:CanvasText; }
 }
 @media print{ .ask-topics, .ask-form, .ask-back{ display:none; } }
+
+/* ───────── Scanning (Dec 2026) ─────────
+   Busy and neurodivergent readers scan before they read. One column of
+   questions reads top to bottom with no zig-zag; list items get room to
+   breathe; no reading text is smaller than 1rem; a bold lead-in in a
+   list is coloured as a heading so "label: detail" lines scan. */
+@media (min-width:760px){ .faq{ grid-template-columns:1fr; max-width:72ch; } }
+.faq-item h4{ font-size:1.2rem; color:var(--heading); }
+.card-list li + li{ margin-top:.4em; }
+.card-list strong, .card > p > strong:first-child{ color:var(--heading); }
+.facts dt, .crumbs ol, .swatches span.use, .tags li, .addr{ font-size:1rem; }
