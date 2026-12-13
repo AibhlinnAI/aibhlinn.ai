@@ -958,6 +958,16 @@ h3.faq-group:target{ text-decoration:underline; text-decoration-thickness:3px; t
 }
 @media print{ .ask-topics, .ask-form, .ask-back{ display:none; } }
 
+/* ───────── Expo picture in the event card ─────────
+   One link holds the picture and its words, so pressing either opens
+   the video on the Services page. */
+.card-shot{ margin:14px 0 12px; }
+.card-shot a{ display:block; font-weight:600; }
+.card-shot img{ display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
+.card-shot a span{ display:flex; align-items:center; min-height:44px; }
+.card-shot figcaption{ color:var(--muted); }
+#expo-video{ scroll-margin-top:16px; }
+
 /* ───────── Scanning (Dec 2026) ─────────
    Busy and neurodivergent readers scan before they read. One column of
    questions reads top to bottom with no zig-zag; list items get room to
