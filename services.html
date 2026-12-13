@@ -331,19 +331,19 @@
           <h3>Four hours in twenty-five seconds | Program demo video</h3>
           <p>The Neurodivergent Entrepreneurs Expo program running on Pie
           Timers, sped up.</p>
-          <p id="video-words"><strong>What the video shows:</strong> A
-          title card for the Neurodivergent Entrepreneurs Expo comes first.
-          Then the Expo program on Pie Timers plays at high speed. A large
-          pie for the whole day gets eaten as time passes. Every session
-          has a small pie too. As each session finishes the session card
-          moves down the order, so the session that is on now stays at the
-          top.</p>
-          <p class="muted">This video is for visualisation purposes only:</p>
-          <ul class="card-list muted">
-            <li>25 seconds long</li>
-            <li>no sound</li>
-            <li>starts only when you press play</li>
-          </ul>
+          <!-- The video's aria-describedby points here: keep the id. -->
+          <div id="video-words">
+            <p><strong>What the video shows:</strong></p>
+            <ul class="card-list">
+              <li><strong>Start:</strong> a title card with the Expo's name.</li>
+              <li><strong>Large pie:</strong> the whole day, eaten as time passes.</li>
+              <li><strong>Small pies:</strong> one for each session.</li>
+              <li><strong>Session list:</strong> finished sessions move down. The one on now stays at the top.</li>
+              <li><strong>End:</strong> every pie is eaten and the Expo has closed.</li>
+            </ul>
+          </div>
+          <p class="muted">25 seconds. No sound. Starts only when you press
+          play. For visualisation purposes only.</p>
           <p><a href="work/event-program-sped-up.mp4" download>Download the video (MP4, 4.2 MB)</a></p>
         </figcaption>
       </figure>
