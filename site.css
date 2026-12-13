@@ -967,6 +967,7 @@ h3.faq-group:target{ text-decoration:underline; text-decoration-thickness:3px; t
 .card-shot a span{ display:flex; align-items:center; min-height:44px; }
 .card-shot figcaption{ color:var(--muted); }
 #expo-video{ scroll-margin-top:16px; }
+#video-words{ margin-top:.9em; }
 
 /* ───────── Scanning (Dec 2026) ─────────
    Busy and neurodivergent readers scan before they read. One column of
