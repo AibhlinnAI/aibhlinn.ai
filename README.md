@@ -94,18 +94,18 @@ with far less reason to break them:
   - The offer is two things. The hook (pay nothing until 2027) is true for
     anyone who subscribes while their free trial is running, and stays on
     this page to the end of 31 December 2026. Foundation (the price lock,
-    100 places) closes at the end of 31 December 2026, or sooner if all 100
-    places are taken. A full Foundation does not end the hook. "The end of
+    100 places) has no closing date (Mal, 27 Dec 2026) and stays on this
+    page, with the launch price, until all 100 places are taken. A full Foundation does not end the hook. "The end of
     31 December 2026" means the end of that day in the last time zone on
     Earth, the instant `2027-01-01T12:00:00Z`, as in `pie-timers-app`
-    (`FOUNDATION_CLOSES`, `OFFER_CLOSES`). Until 25 Nov 2026 this page said
+    (`OFFER_CLOSES`). Until 25 Nov 2026 this page said
     "(Adelaide time)" and retired the advert at Adelaide midnight, about
     22 hours before the offer really closed; that was changed to match.
   - The page has no JavaScript, so it cannot count places or hide the offer.
     It does not need to: **the advert retires itself**, and nobody has to be
     available on 1 January 2027. See "The advert retires itself" below.
-  - The hero line, the heading of the offer block and the Foundation
-    paragraph each say which day the offer ends ("Until the end of
+  - The hero line and the heading of the offer block
+    each say which day the offer ends ("Until the end of
     31 December 2026: ..."), and nothing in the block goes
     false if it lingers for any reason: the hook and its condition are
     about the first payment, and that rule has no cut-off. Keep it that
@@ -132,15 +132,15 @@ line of its own:
 - `<!-- OFFER:START -->` and `<!-- OFFER:END -->`, three times: around the
   offer line in the hero, around a note to maintainers above the apps
   section, and around the offer block in the Pie Timers card.
-- `<!-- FOUNDATION:START -->` and `<!-- FOUNDATION:END -->`, once, inside
-  the offer block: around the Foundation paragraph. Everything the advert
-  says about Foundation is in that one paragraph.
+- `<!-- FOUNDATION:START -->` and `<!-- FOUNDATION:END -->`, once, below
+  the offer block: around the Foundation block. The schedule leaves that
+  block alone; only **foundation_only**, run by hand, removes it.
 
 `.github/workflows/retire-offer.yml` runs on a schedule: once at 12:05 UTC
 on 1 January, then every hour from 12:40 UTC to the end of 3 January, then
 once a day for the rest of January. Each run reads the clock itself. Before the end of
 31 December 2026 in the last time zone (the instant
-`2027-01-01T12:00:00Z`), it does nothing. From then on it deletes everything from each START marker to
+`2027-01-01T12:00:00Z`), it does nothing. From then on it deletes everything from each OFFER START marker to
 its END marker, markers included, commits that to `main` as
 `github-actions[bot]`, and starts the Deploy workflow. Once the markers are
 gone there is nothing to do, so every later run ends cleanly.
@@ -161,14 +161,13 @@ the removal before anything is committed.
 **To run it by hand**: GitHub, this repo, **Actions**, **Retire the launch
 offer advert**, **Run workflow**, branch `main`. Two tick boxes:
 
-- **foundation_only**: all 100 Foundation places have gone before the end
-  of 31 December. Takes down only the Foundation paragraph, now. The rest
-  of the advert stays, because a full Foundation does not end "Pay nothing
-  until 2027". It comes down by itself when the offer closes.
-- **force**: take the whole advert down now, whatever the date.
+- **foundation_only**: all 100 Foundation places have gone. Takes down only
+  the Foundation block, on any date. The offer advert is not touched.
+- **force**: take the offer advert down now, whatever the date. Foundation
+  stays.
 
 With neither box ticked, a hand run does what a scheduled run would do at
-that moment: nothing before the close, the whole advert after it.
+that moment: nothing before the close, the offer advert after it.
 
 **What has to be true for it to work.** Check these before relying on it:
 
@@ -182,10 +181,10 @@ that moment: nothing before the close, the whole advert after it.
   up. That is the case the self-dating wording is there for.
 - Nobody has moved or reworded a marker. They must stay exactly as written.
 
-**Afterwards.** The `.offer` and `.hero-offer` rules in `site.css` style
-nothing once the advert is gone. Delete them, and this section, whenever
-someone is next here. No date forces it. The workflow file can go at the
-same time.
+**Afterwards.** The `.hero-offer` rule in `site.css` styles nothing once
+the advert is gone; delete it whenever someone is next here. Keep `.offer`
+while the Foundation block is up. No date forces it. The workflow file can go once
+the Foundation block is down.
 
 **If the closing day moves**, change `CLOSES` and the cron lines in
 `retire-offer.yml` and the wording in `index.html`, together with
