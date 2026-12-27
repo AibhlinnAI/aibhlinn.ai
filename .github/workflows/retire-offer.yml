@@ -11,27 +11,27 @@
 #       above the apps section, and the offer block in the Pie Timers
 #       card
 #   <!-- FOUNDATION:START -->  ...  <!-- FOUNDATION:END -->
-#       once, inside the offer block: the Foundation paragraph
+#       once, below the offer block: the Foundation block. Foundation has
+#       no closing date (Mal, 27 Dec 2026), so no schedule removes it.
 #
 # What it does:
 #   - Before the offer closes it does nothing. The offer closes at the
 #     end of 31 December 2026 in the last time zone on Earth, which is
-#     the instant 2027-01-01T12:00:00Z, the same as FOUNDATION_CLOSES and
-#     OFFER_CLOSES in pie-timers-app. (Until 25 Nov 2026 this said
+#     the instant 2027-01-01T12:00:00Z, the same as OFFER_CLOSES
+#     in pie-timers-app. (Until 25 Nov 2026 this said
 #     Adelaide midnight, 2026-12-31T13:30:00Z, about 22 hours early.)
 #     The job reads the clock itself, in UTC. It does not trust the
 #     schedule to decide.
-#   - From that instant it deletes everything from each START marker to
-#     its END marker, markers included, commits that to main, and
+#   - From that instant it deletes everything from each OFFER START marker
+#     to its END marker, markers included, commits that to main, and
 #     starts the Deploy workflow so the change is published.
 #   - Once the markers are gone there is nothing to do, and every later
 #     run ends cleanly. It is safe to run any number of times.
 #   - Run by hand (Actions tab, "Run workflow") it takes two tick boxes:
-#       force            take the WHOLE advert down now, before the
-#                        closing day
-#       foundation_only  take down ONLY the Foundation paragraph now,
-#                        for when all 100 places go early. The rest of
-#                        the advert stays until the offer closes.
+#       force            take the offer advert down now, before the
+#                        closing day. Foundation stays.
+#       foundation_only  take down ONLY the Foundation block, for when
+#                        all 100 places have gone. Works on any date.
 #     Run by hand with neither box ticked, it does what a scheduled run
 #     would do at that moment.
 #
@@ -50,8 +50,8 @@
 # days. If main has branch protection that refuses a push from
 # github-actions[bot], the push step fails and the run goes red: the
 # advert then stays up, which is why it is written so that nothing in
-# it goes false if it lingers: the hero line, the heading and the
-# Foundation paragraph each say which day the offer ends.
+# it goes false if it lingers: the hero line and the heading
+# each say which day the offer ends.
 #
 # If the closing day ever moves, change CLOSES below, the cron lines,
 # and the wording in index.html, together with pie-timers-app (its
@@ -72,11 +72,11 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Take the WHOLE advert down now, even before the end of 31 December 2026'
+        description: 'Take the launch offer advert down now, even before the end of 31 December 2026 (Foundation stays)'
         type: boolean
         default: false
       foundation_only:
-        description: 'Take down ONLY the Foundation paragraph now (all 100 places have gone)'
+        description: 'Take down ONLY the Foundation block now (all 100 places have gone)'
         type: boolean
         default: false
 
@@ -112,7 +112,6 @@ jobs:
 
           # The end of 31 December 2026 in the last time zone (UTC-12).
           CLOSES = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
-          NAMES = ('OFFER', 'FOUNDATION')
           VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
                   'link', 'meta', 'source', 'track', 'wbr'}
 
@@ -194,12 +193,13 @@ jobs:
           foundation_only = os.environ.get('FOUNDATION_ONLY', '').strip().lower() == 'true'
 
           say('Now: %s. The offer closes: %s.' % (now.isoformat(), CLOSES.isoformat()))
-          if now >= CLOSES:
-              mode, why = 'all', 'the offer has closed'
+          # Asked for first, so the box still works after the offer closes.
+          if foundation_only:
+              mode, why = 'foundation', 'asked to take the Foundation block down now'
+          elif now >= CLOSES:
+              mode, why = 'offer', 'the offer has closed'
           elif force:
-              mode, why = 'all', 'asked to take the whole advert down now'
-          elif foundation_only:
-              mode, why = 'foundation', 'asked to take the Foundation paragraph down now'
+              mode, why = 'offer', 'asked to take the offer advert down now'
           else:
               say('The offer is still running and nothing was forced. Nothing to do.')
               output(mode='none', changed='false')
@@ -210,7 +210,7 @@ jobs:
               original = handle.read().decode('utf-8')
           lines = original.split('\n')
 
-          names = NAMES if mode == 'all' else ('FOUNDATION',)
+          names = ('FOUNDATION',) if mode == 'foundation' else ('OFFER',)
           kept, total = lines, 0
           for name in names:
               kept, pairs = strip(kept, name)
@@ -253,7 +253,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html
           if [ "$MODE" = "foundation" ]; then
-            git commit -m "Advert: take down the Foundation paragraph (all 100 places taken)"
+            git commit -m "Advert: take down the Foundation block (all 100 places taken)"
           else
             git commit -m "Advert: take down the Black Friday Launch Offer (closed 31 December 2026)"
           fi
