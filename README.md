@@ -238,6 +238,7 @@ the page ground and the card ground, so its pairs are measured too.
 | `CNAME`, `.nojekyll` | The custom domain, and no Jekyll processing |
 | `.github/workflows/deploy.yml` | Publishes the site on every push to `main`, after the guard job |
 | `.github/workflows/retire-offer.yml` | Takes the launch offer advert out of `index.html` after 31 December 2026. Not published: the deploy leaves `.github` out |
+| `CLAUDE.md`, `docs/agents/`, `.gitignore` | Notes for AI coding agents working in this repo: where issues and specs live (local files under `.scratch/`, which git ignores), the triage labels and where a glossary would go. Not published: the deploy leaves out `CLAUDE.md`, `docs`, `GLOSSARY.md`, `.gitignore` and `.scratch` |
 | `fonts/` | Instrument Sans, copied from `pie-timers-app/app/fonts/`, with its licence |
 
 If the logo artwork ever changes, update `pie-timers-app/app/` and here together, then

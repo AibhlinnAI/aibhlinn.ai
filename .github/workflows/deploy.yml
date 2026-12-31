@@ -16,7 +16,9 @@
 #
 # There is no build step. The files the browser runs are the files in
 # the repo. The deploy uploads the repo root minus the repo's own
-# plumbing (.git, .github, README.md) and the ask-worker folder, which is
+# plumbing (.git, .github, README.md, .gitignore), the notes for people
+# and agents working in the repo (CLAUDE.md, docs, GLOSSARY.md, .scratch)
+# and the ask-worker folder, which is
 # the Ask us form's Cloudflare Worker and is deployed to Cloudflare
 # separately, by hand. The JavaScript in ask-worker runs on Cloudflare,
 # never in a visitor's browser, so the no-JavaScript check skips it.
@@ -480,7 +482,7 @@ jobs:
       - name: Assemble the published site
         run: |
           mkdir -p site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' --exclude='/ask-worker' ./ site/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='site' --exclude='README.md' --exclude='/ask-worker' --exclude='/CLAUDE.md' --exclude='/docs' --exclude='/GLOSSARY.md' --exclude='/.gitignore' --exclude='/.scratch' ./ site/
 
       - name: Check robots.txt, the sitemap and llms.txt are in the published site
         run: |
@@ -488,6 +490,17 @@ jobs:
           test -f site/sitemap.xml
           test -f site/llms.txt
           echo "robots.txt, sitemap.xml and llms.txt are in the published site."
+
+      - name: Check the notes for agents are not in the published site
+        run: |
+          set -u
+          for f in CLAUDE.md docs GLOSSARY.md .gitignore .scratch README.md ask-worker; do
+            if [ -e "site/$f" ]; then
+              echo "::error::$f is in the published site. Add it to the excludes in the step above."
+              exit 1
+            fi
+          done
+          echo "CLAUDE.md, docs, GLOSSARY.md, .gitignore, .scratch, README.md and ask-worker are not in the published site."
 
       # Stay on v3. From v4 this action leaves dot-files out of the
       # artifact, and .nojekyll is one.
